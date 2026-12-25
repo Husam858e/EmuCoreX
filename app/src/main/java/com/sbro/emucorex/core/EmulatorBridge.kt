@@ -613,7 +613,6 @@ object EmulatorBridge {
                 val pressureAmount = pressureModifierAmount.coerceIn(1, 100) / 100.0f
                 add(settingOp("Pad1", "PressureModifier", "float", pressureAmount.toString()))
                 add(settingOp("Pad2", "PressureModifier", "float", pressureAmount.toString()))
-                add(settingOp("Pad", "MultitapPort1", "bool", (GamepadManager.connectedGamepads().size >= 3).toString()))
                 add(upscaleOp(upscaleMultiplier))
                 add(aspectOp(aspectRatio))
                 add(

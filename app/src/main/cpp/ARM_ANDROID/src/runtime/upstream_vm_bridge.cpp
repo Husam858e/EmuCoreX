@@ -506,7 +506,7 @@ void ApplyOldCoreJitSettings(SettingsInterface& si, const VmLaunchConfig& config
 	si.SetStringValue("Pad2", "LargeMotor", "SDL-1/Motor0");
 	si.SetStringValue("Pad2", "SmallMotor", "SDL-1/Motor1");
 
-	const bool multitap = GetBoolSetting(config.settings, "Pad", "MultitapPort1", false);
+	const bool multitap = true; // this build is for four players
 	si.SetBoolValue("Pad", "MultitapPort1", multitap);
 	if (multitap)
 	{
