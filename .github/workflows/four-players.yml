@@ -25,6 +25,7 @@ jobs:
           cat > app/google-services.json <<'JSON'
           {"project_info":{"project_number":"1","project_id":"local-build","storage_bucket":"local-build.appspot.com"},
            "client":[{"client_info":{"mobilesdk_app_id":"1:1:android:0000000000000000","android_client_info":{"package_name":"com.sbro.emucorex.four"}},
+           "oauth_client":[{"client_id":"1-placeholder.apps.googleusercontent.com","client_type":3}],
            "api_key":[{"current_key":"AIzaSyA00000000000000000000000000000000"}]}],"configuration_version":"1"}
           JSON
       - name: Build
