@@ -2464,7 +2464,7 @@ private fun PerGameGamepadMappingDialog(
                 modifier = Modifier.padding(horizontal = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                        listOf(0, 1).forEach { padIndex ->
+                        listOf(0, 1, 2, 3).forEach { padIndex ->
                             FilterChip(
                                 shape = neonChipShape(),
                                 selected = selectedPadIndex == padIndex,

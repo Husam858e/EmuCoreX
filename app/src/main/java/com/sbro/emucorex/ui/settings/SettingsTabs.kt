@@ -2546,7 +2546,7 @@ private fun SettingsListBuilder<SettingsTabEnv>.controlsTab() {
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     contentPadding = PaddingValues(end = 4.dp)
                 ) {
-                    items(listOf(0, 1)) { padIndex ->
+                    items(listOf(0, 1, 2, 3)) { padIndex ->
                         val interactionSource = remember { MutableInteractionSource() }
                         FilterChip(
                             modifier = Modifier,

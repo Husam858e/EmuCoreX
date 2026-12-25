@@ -278,7 +278,7 @@ struct PadVibrationDispatchState
 	bool dispatched = false;
 };
 
-std::array<PadVibrationDispatchState, 2> s_pad_vibration_dispatch_states{};
+std::array<PadVibrationDispatchState, 5> s_pad_vibration_dispatch_states{};
 
 struct PadVibrationWorkerState
 {

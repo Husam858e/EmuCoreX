@@ -201,6 +201,7 @@ android {
         // application id, so it installs over a debug build and keeps its SAF grants.
         // Only for measuring the UI (profiler/UI); never shipped.
         create("benchmark") {
+            if (providers.gradleProperty("emucorex.fourPlayers").orNull == "true") applicationIdSuffix = ".four"
             initWith(getByName("release"))
             signingConfig = signingConfigs.getByName("debug")
             matchingFallbacks += "release"

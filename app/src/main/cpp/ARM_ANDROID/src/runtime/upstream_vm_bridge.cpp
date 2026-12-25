@@ -506,6 +506,21 @@ void ApplyOldCoreJitSettings(SettingsInterface& si, const VmLaunchConfig& config
 	si.SetStringValue("Pad2", "LargeMotor", "SDL-1/Motor0");
 	si.SetStringValue("Pad2", "SmallMotor", "SDL-1/Motor1");
 
+	const bool multitap = GetBoolSetting(config.settings, "Pad", "MultitapPort1", false);
+	si.SetBoolValue("Pad", "MultitapPort1", multitap);
+	if (multitap)
+	{
+		for (int slot = 3; slot <= 5; slot++)
+		{
+			const std::string section = "Pad" + std::to_string(slot);
+			const std::string motor = "SDL-" + std::to_string(slot - 1) + "/Motor";
+			si.SetStringValue(section.c_str(), "Type", "DualShock2");
+			si.SetFloatValue(section.c_str(), "PressureModifier", GetFloatSetting(config.settings, "Pad2", "PressureModifier", 0.5f));
+			si.SetStringValue(section.c_str(), "LargeMotor", (motor + "0").c_str());
+			si.SetStringValue(section.c_str(), "SmallMotor", (motor + "1").c_str());
+		}
+	}
+
 	EmuFolders::LoadConfig(si);
 	EmuFolders::EnsureFoldersExist();
 }

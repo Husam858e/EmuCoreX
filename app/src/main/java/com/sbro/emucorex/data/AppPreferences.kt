@@ -3480,7 +3480,7 @@ class AppPreferences(private val context: Context) {
                             if (keyCode != Int.MIN_VALUE) put(actionId, keyCode)
                         }
                     }
-                    if (bindings.isNotEmpty()) put(padIndex.coerceIn(0, 1), bindings)
+                    if (bindings.isNotEmpty()) put(padIndex.coerceIn(0, 3), bindings)
                 }
             }
             nested.ifEmpty {
@@ -3523,7 +3523,7 @@ class AppPreferences(private val context: Context) {
                 json.keys().forEach { key ->
                     val padIndex = key.toIntOrNull() ?: return@forEach
                     val deviceKey = json.optString(key).takeIf { it.isNotBlank() } ?: return@forEach
-                    put(padIndex.coerceIn(0, 1), deviceKey)
+                    put(padIndex.coerceIn(0, 3), deviceKey)
                 }
             }
         }.getOrDefault(emptyMap())
@@ -3555,7 +3555,7 @@ class AppPreferences(private val context: Context) {
         }.toString()
     }
 
-    private fun normalizeGamepadPadIndex(padIndex: Int): Int = padIndex.coerceIn(0, 1)
+    private fun normalizeGamepadPadIndex(padIndex: Int): Int = padIndex.coerceIn(0, 3)
 
     private fun updateGamepadBindingsForPad(
         prefs: MutablePreferences,

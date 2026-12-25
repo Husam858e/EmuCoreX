@@ -129,7 +129,7 @@ object GamepadManager {
     }
 
 private const val TAG = "GamepadManager"
-private const val MAX_PAD_SLOTS = 2
+private const val MAX_PAD_SLOTS = 4
     private const val PAD_INPUT_SOURCE_GAMEPAD = 3 // AndroidRuntime source slot.
     private const val START_TRANSPORT_HOLD_DELAY_MS = 360L
     private const val START_TAP_DURATION_MS = 70L

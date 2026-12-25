@@ -522,7 +522,7 @@ object NativeApp {
 
     @JvmStatic
     fun onPadVibration(index: Int, largeMotor: Float, smallMotor: Float) {
-        GamepadManager.onPadVibration(index, largeMotor, smallMotor)
+        GamepadManager.onPadVibration(if (index >= 2) index - 1 else index, largeMotor, smallMotor)
     }
 
     @JvmStatic

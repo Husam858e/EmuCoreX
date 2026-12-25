@@ -1126,7 +1126,7 @@ private fun decodeGamepadBindingsByPerGameJson(json: JSONObject?): Map<Int, Map<
                 val keyCode = bindingsObj.optInt(actionId, Int.MIN_VALUE)
                 if (keyCode != Int.MIN_VALUE) bindings[actionId] = keyCode
             }
-            if (bindings.isNotEmpty()) result[padIndex.coerceIn(0, 1)] = bindings
+            if (bindings.isNotEmpty()) result[padIndex.coerceIn(0, 3)] = bindings
         }
         result
     }.getOrDefault(emptyMap())

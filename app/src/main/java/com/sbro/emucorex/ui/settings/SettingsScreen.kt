@@ -4976,9 +4976,8 @@ internal fun bilinearUpscaleOptions(): List<Pair<Int, String>> = listOf(
 
 @Composable
 internal fun gamepadPlayerLabel(padIndex: Int): String {
-    return stringResource(
-        if (padIndex == 0) R.string.settings_gamepad_player_1 else R.string.settings_gamepad_player_2
-    )
+    if (padIndex == 0) return stringResource(R.string.settings_gamepad_player_1)
+    return stringResource(R.string.settings_gamepad_player_2).replace("2", (padIndex + 1).toString())
 }
 
 @Composable
@@ -5110,7 +5109,7 @@ private fun GamepadAssignmentRow(
                         }
                     )
                 }
-                items(listOf(0, 1)) { padIndex ->
+                items(listOf(0, 1, 2, 3)) { padIndex ->
                     GamepadAssignmentChip(
                         label = gamepadPlayerLabel(padIndex),
                         selected = assignedPadIndex == padIndex && !ignored,

@@ -1,0 +1,33 @@
+name: Build 4-player APK
+on:
+  push:
+    branches: [four-players]
+  workflow_dispatch:
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Install Android SDK parts
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;29.0.14206865" "cmake;3.22.1"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.2" || echo "AGP will fetch the platform"
+      - name: Placeholder Firebase config
+        run: |
+          cat > app/google-services.json <<'JSON'
+          {"project_info":{"project_number":"1","project_id":"local-build","storage_bucket":"local-build.appspot.com"},
+           "client":[{"client_info":{"mobilesdk_app_id":"1:1:android:0000000000000000","android_client_info":{"package_name":"com.sbro.emucorex.four"}},
+           "api_key":[{"current_key":"AIzaSyA00000000000000000000000000000000"}]}],"configuration_version":"1"}
+          JSON
+      - name: Build
+        run: bash ./gradlew :app:assembleBenchmark -Pemucorex.fourPlayers=true --no-daemon --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EmuCoreX-4players
+          path: app/build/outputs/apk/benchmark/*.apk

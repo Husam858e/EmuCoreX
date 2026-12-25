@@ -1754,6 +1754,14 @@ bool AndroidRuntime::CreateMemoryCard(const std::string& name, int type, int fil
 	return created;
 }
 
+// Four player mode: with a multitap on port 1, players 2-4 live in unified slots 2-4.
+static int MapPlayerToPadSlot(int player)
+{
+	if (EmuConfig.Pad.MultitapPort0_Enabled && player >= 1 && player <= 3)
+		return player + 1;
+	return player;
+}
+
 void AndroidRuntime::SetPadButton(int pad_index, int index, int range, bool pressed)
 {
 	if (!VMManager::HasValidVM())
@@ -1762,7 +1770,7 @@ void AndroidRuntime::SetPadButton(int pad_index, int index, int range, bool pres
 	if (IsArcadePadKey(index))
 	{
 		const u32 controller =
-			static_cast<u32>(std::clamp(pad_index, 0, static_cast<int>(Pad::NUM_CONTROLLER_PORTS - 1)));
+			static_cast<u32>(std::clamp(MapPlayerToPadSlot(pad_index), 0, static_cast<int>(Pad::NUM_CONTROLLER_PORTS - 1)));
 		if (index == ANDROID_KEY_COIN)
 		{
 			if (pressed)
@@ -1790,7 +1798,7 @@ void AndroidRuntime::SetPadButton(int pad_index, int index, int range, bool pres
 	if (!bind.has_value())
 		return;
 
-	const u32 controller = static_cast<u32>(std::clamp(pad_index, 0, static_cast<int>(Pad::NUM_CONTROLLER_PORTS - 1)));
+	const u32 controller = static_cast<u32>(std::clamp(MapPlayerToPadSlot(pad_index), 0, static_cast<int>(Pad::NUM_CONTROLLER_PORTS - 1)));
 	const float value = PadValueFromAndroidRange(range, pressed);
 	PublishPadValue(controller, bind.value(), value, pressed);
 }
@@ -1806,7 +1814,7 @@ void AndroidRuntime::SetPadButtonFromSource(int pad_index, int index, int range,
 		return;
 	}
 
-	const u32 controller = static_cast<u32>(std::clamp(pad_index, 0, static_cast<int>(Pad::NUM_CONTROLLER_PORTS - 1)));
+	const u32 controller = static_cast<u32>(std::clamp(MapPlayerToPadSlot(pad_index), 0, static_cast<int>(Pad::NUM_CONTROLLER_PORTS - 1)));
 	if (IsArcadePadKey(index))
 	{
 		if (index == ANDROID_KEY_COIN)
@@ -1855,7 +1863,7 @@ void AndroidRuntime::ResetPadState(int pad_index)
 	if (!VMManager::HasValidVM())
 		return;
 
-	const u32 controller = static_cast<u32>(std::clamp(pad_index, 0, static_cast<int>(Pad::NUM_CONTROLLER_PORTS - 1)));
+	const u32 controller = static_cast<u32>(std::clamp(MapPlayerToPadSlot(pad_index), 0, static_cast<int>(Pad::NUM_CONTROLLER_PORTS - 1)));
 	s_pending_pad_events[controller].store(0, std::memory_order_release);
 	s_pending_arcade_buttons[controller].store(0, std::memory_order_release);
 	for (int source = 0; source < PAD_INPUT_SOURCE_COUNT; source++)
@@ -1881,7 +1889,7 @@ void AndroidRuntime::ResetPadStateFromSource(int pad_index, int source)
 	if (!VMManager::HasValidVM() || source < PAD_INPUT_SOURCE_KEYBOARD || source >= PAD_INPUT_SOURCE_COUNT)
 		return;
 
-	const u32 controller = static_cast<u32>(std::clamp(pad_index, 0, static_cast<int>(Pad::NUM_CONTROLLER_PORTS - 1)));
+	const u32 controller = static_cast<u32>(std::clamp(MapPlayerToPadSlot(pad_index), 0, static_cast<int>(Pad::NUM_CONTROLLER_PORTS - 1)));
 	const u32 source_bit = u32{1} << source;
 	s_pending_arcade_source_buttons[controller][source].store(0, std::memory_order_release);
 	for (u32 bind = 0; bind < PadDualshock2::LENGTH; bind++)
@@ -1897,8 +1905,8 @@ void AndroidRuntime::ResetPadStateFromSource(int pad_index, int source)
 
 void AndroidRuntime::ResetKeyStatus()
 {
-	ResetPadState(0);
-	ResetPadState(1);
+	for (int player = 0; player < 4; player++)
+		ResetPadState(player);
 }
 
 void ApplyPendingArcadeButtonsOnCPUThread()
